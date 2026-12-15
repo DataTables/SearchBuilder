@@ -26,6 +26,7 @@
         "src/integrations/searchBuilder.bootstrap.ts",
         "src/integrations/searchBuilder.bootstrap4.ts",
         "src/integrations/searchBuilder.bootstrap5.ts",
+        "src/integrations/searchBuilder.bootstrap6.ts",
         "src/integrations/searchBuilder.bulma.ts",
         "src/integrations/searchBuilder.dataTables.ts",
         "src/integrations/searchBuilder.foundation.ts",
