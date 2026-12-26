@@ -185,15 +185,13 @@ export default class Criteria {
 
 		this.dom = {
 			buttons: Dom.c('div').classAdd(this.classes.buttonContainer),
-			condition: Dom
-				.c('select')
+			condition: Dom.c('select')
 				.prop('disabled', true)
 				.classAdd(this.classes.condition)
 				.classAdd(this.classes.dropDown)
 				.classAdd(this.classes.italic)
 				.attr('autocomplete', 'hacking'),
-			conditionTitle: Dom
-				.c('option')
+			conditionTitle: Dom.c('option')
 				.attr('value', '')
 				.prop('disabled', true)
 				.prop('selected', true)
@@ -202,27 +200,23 @@ export default class Criteria {
 					this.s.dt.i18n('searchBuilder.condition', i18n.condition)
 				),
 			container: Dom.c('div').classAdd(this.classes.container),
-			data: Dom
-				.c('select')
+			data: Dom.c('select')
 				.classAdd(this.classes.data)
 				.classAdd(this.classes.dropDown)
 				.classAdd(this.classes.italic),
-			dataTitle: Dom
-				.c('option')
+			dataTitle: Dom.c('option')
 				.attr('value', '')
 				.prop('disabled', true)
 				.prop('selected', true)
 				.prop('hidden', true)
 				.html(this.s.dt.i18n('searchBuilder.data', i18n.data)),
-			defaultValue: Dom
-				.c('select')
+			defaultValue: Dom.c('select')
 				.prop('disabled', true)
 				.classAdd(this.classes.value)
 				.classAdd(this.classes.dropDown)
 				.classAdd(this.classes.select)
 				.classAdd(this.classes.italic),
-			delete: Dom
-				.c('button')
+			delete: Dom.c('button')
 				.html(this.s.dt.i18n('searchBuilder.delete', i18n.delete))
 				.classAdd(this.classes.delete)
 				.classAdd(this.classes.button)
@@ -235,8 +229,7 @@ export default class Criteria {
 				)
 				.attr('type', 'button'),
 			inputCont: Dom.c('div').classAdd(this.classes.inputCont),
-			left: Dom
-				.c('button')
+			left: Dom.c('button')
 				.html(this.s.dt.i18n('searchBuilder.left', i18n.left))
 				.classAdd(this.classes.left)
 				.classAdd(this.classes.button)
@@ -245,8 +238,7 @@ export default class Criteria {
 					this.s.dt.i18n('searchBuilder.leftTitle', i18n.leftTitle)
 				)
 				.attr('type', 'button'),
-			right: Dom
-				.c('button')
+			right: Dom.c('button')
 				.html(this.s.dt.i18n('searchBuilder.right', i18n.right))
 				.classAdd(this.classes.right)
 				.classAdd(this.classes.button)
@@ -256,16 +248,14 @@ export default class Criteria {
 				)
 				.attr('type', 'button'),
 			value: [
-				Dom
-					.c('select')
+				Dom.c('select')
 					.prop('disabled', true)
 					.classAdd(this.classes.value)
 					.classAdd(this.classes.dropDown)
 					.classAdd(this.classes.italic)
 					.classAdd(this.classes.select)
 			],
-			valueTitle: Dom
-				.c('option')
+			valueTitle: Dom.c('option')
 				.attr('value', '--valueTitle--')
 				.prop('disabled', true)
 				.prop('selected', true)
@@ -311,8 +301,7 @@ export default class Criteria {
 		that.dom.valueTitle.prop('selected', true);
 
 		// Declare select element to be used with all of the default classes and listeners.
-		let el = Dom
-			.c('select')
+		let el = Dom.c('select')
 			.classAdd(Criteria.classes.value)
 			.classAdd(Criteria.classes.dropDown)
 			.classAdd(Criteria.classes.italic)
@@ -376,8 +365,7 @@ export default class Criteria {
 				}
 
 				// Add text and value, stripping out any html if that is the column type
-				let opt = Dom
-					.c('option')
+				let opt = Dom.c('option')
 					.attr('type', Array.isArray(filt) ? 'Array' : 'String')
 					.attr('value', filt)
 					.data('sbv', filt)
@@ -500,8 +488,7 @@ export default class Criteria {
 		that.dom.valueTitle.prop('selected', true);
 
 		// Declare select element to be used with all of the default classes and listeners.
-		let el = Dom
-			.c('select')
+		let el = Dom.c('select')
 			.classAdd(Criteria.classes.value)
 			.classAdd(Criteria.classes.dropDown)
 			.classAdd(Criteria.classes.italic)
@@ -532,8 +519,7 @@ export default class Criteria {
 				}
 
 				// Add text and value, stripping out any html if that is the column type
-				let opt = Dom
-					.c('option')
+				let opt = Dom.c('option')
 					.attr('type', Array.isArray(filt) ? 'Array' : 'String')
 					.attr('value', filt)
 					.data('sbv', filt)
@@ -589,8 +575,7 @@ export default class Criteria {
 	): Dom {
 		// Declare the input element
 		let searchDelay = that.s.dt.settings()[0].searchDelay;
-		let el = Dom
-			.c('input')
+		let el = Dom.c('input')
 			.classAdd(Criteria.classes.value)
 			.classAdd(Criteria.classes.input)
 			.on(
@@ -632,8 +617,7 @@ export default class Criteria {
 		// Declare all of the necessary jQuery elements
 		let searchDelay = that.s.dt.settings()[0].searchDelay;
 		let els = [
-			Dom
-				.c('input')
+			Dom.c('input')
 				.classAdd(Criteria.classes.value)
 				.classAdd(Criteria.classes.input)
 				.on(
@@ -646,8 +630,7 @@ export default class Criteria {
 						searchDelay === null ? 100 : searchDelay
 					)
 				),
-			Dom
-				.c('span')
+			Dom.c('span')
 				.classAdd(that.classes.joiner)
 				.html(
 					that.s.dt.i18n(
@@ -655,8 +638,7 @@ export default class Criteria {
 						that.c.i18n.valueJoiner
 					)
 				),
-			Dom
-				.c('input')
+			Dom.c('input')
 				.classAdd(Criteria.classes.value)
 				.classAdd(Criteria.classes.input)
 				.on(
@@ -702,8 +684,7 @@ export default class Criteria {
 		let i18n = that.s.dt.i18n('datetime', {}, false);
 
 		// Declare date element using DataTables dateTime plugin
-		let el = Dom
-			.c('input')
+		let el = Dom.c('input')
 			.classAdd(Criteria.classes.value)
 			.classAdd(Criteria.classes.input)
 			.on(
@@ -773,8 +754,7 @@ export default class Criteria {
 
 		// Declare all of the date elements that are required using DataTables dateTime plugin
 		let els = [
-			Dom
-				.c('input')
+			Dom.c('input')
 				.classAdd(Criteria.classes.value)
 				.classAdd(Criteria.classes.input)
 				.on(
@@ -796,8 +776,7 @@ export default class Criteria {
 						searchDelay === null ? 0 : searchDelay
 					);
 				}),
-			Dom
-				.c('span')
+			Dom.c('span')
 				.classAdd(that.classes.joiner)
 				.html(
 					that.s.dt.i18n(
@@ -805,8 +784,7 @@ export default class Criteria {
 						that.c.i18n.valueJoiner
 					)
 				),
-			Dom
-				.c('input')
+			Dom.c('input')
 				.classAdd(Criteria.classes.value)
 				.classAdd(Criteria.classes.input)
 				.on(
@@ -2934,8 +2912,7 @@ export default class Criteria {
 
 		this.s.value = [];
 		this.dom.value = [
-			Dom
-				.c('select')
+			Dom.c('select')
 				.prop('disabled', true)
 				.classAdd(this.classes.value)
 				.classAdd(this.classes.dropDown)
@@ -3136,8 +3113,7 @@ export default class Criteria {
 					}
 
 					conditionOpts.push(
-						Dom
-							.c('option')
+						Dom.c('option')
 							.text(condName)
 							.val(condition)
 							.classAdd(this.classes.option)
@@ -3160,8 +3136,7 @@ export default class Criteria {
 					name = name(dt, this.c.i18n);
 				}
 
-				let newOpt = Dom
-					.c('option')
+				let newOpt = Dom.c('option')
 					.text(name)
 					.val(condition)
 					.classAdd(this.classes.option)
@@ -3270,8 +3245,7 @@ export default class Criteria {
 				};
 
 				this.dom.data.append(
-					Dom
-						.c('option')
+					Dom.c('option')
 						.text(opt.text)
 						.val(opt.index)
 						.classAdd(this.classes.option)

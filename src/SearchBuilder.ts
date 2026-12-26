@@ -537,6 +537,10 @@ export default class SearchBuilder {
 					criteria.criteria[i]
 				);
 			}
+
+			// Remove any inputs which don't yet have data selected from the
+			// data returns.
+			criteria = criteria.criteria.filter(c => !!c.origData);
 		}
 		return criteria;
 	}

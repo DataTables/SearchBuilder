@@ -162,27 +162,23 @@ export default class Group {
 		};
 
 		this.dom = {
-			add: Dom
-				.c('button')
+			add: Dom.c('button')
 				.classAdd(this.classes.add)
 				.classAdd(this.classes.button)
 				.attr('type', 'button'),
-			clear: Dom
-				.c('button')
+			clear: Dom.c('button')
 				.html('&times')
 				.classAdd(this.classes.button)
 				.classAdd(this.classes.clearGroup)
 				.attr('type', 'button'),
 			container: Dom.c('div').classAdd(this.classes.group),
-			logic: Dom
-				.c('button')
+			logic: Dom.c('button')
 				.append(Dom.c('div'))
 				.classAdd(this.classes.logic)
 				.classAdd(this.classes.button)
 				.attr('type', 'button'),
 			logicContainer: Dom.c('div').classAdd(this.classes.logicContainer),
-			search: Dom
-				.c('button')
+			search: Dom.c('button')
 				.classAdd(this.classes.search)
 				.classAdd(this.classes.button)
 				.attr('type', 'button')
@@ -231,7 +227,11 @@ export default class Group {
 
 		// NOTE here crit could be either a subgroup or a criteria
 		for (let crit of this.s.criteria) {
-			details.criteria.push(crit.criteria.getDetails(deFormatDates));
+			let got = crit.criteria.getDetails(deFormatDates);
+
+			if (got) {
+				details.criteria.push(got);
+			}
 		}
 
 		return details;
@@ -885,15 +885,13 @@ export default class Group {
 			return false;
 		});
 
-		group.dom.container
-			.off('dtsb-destroy')
-			.on('dtsb-destroy.dtsb', () => {
-				this._removeCriteria(group, true);
-				group.dom.container.remove();
-				this.setupLogic();
+		group.dom.container.off('dtsb-destroy').on('dtsb-destroy.dtsb', () => {
+			this._removeCriteria(group, true);
+			group.dom.container.remove();
+			this.setupLogic();
 
-				return false;
-			});
+			return false;
+		});
 
 		group.dom.container
 			.off('dtsb-dropCriteria')
