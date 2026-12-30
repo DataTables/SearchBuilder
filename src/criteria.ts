@@ -1946,17 +1946,6 @@ export default class Criteria {
 
 		if (this.s.condition !== undefined && condition !== undefined) {
 			let filter = rowData[this.s.dataIdx];
-			// This check is in place for if a custom decimal character is in place
-			if (
-				this.s.type &&
-				this.s.type.includes('num') &&
-				(
-					settings.oLanguage.sDecimal !== '' ||
-					settings.oLanguage.sThousands !== ''
-				)
-			) {
-				filter = this.numToDecimal(rowData[this.s.dataIdx]);
-			}
 
 			// If orthogonal data is in place we need to get it's values for searching
 			if (this.c.orthogonal.search !== 'filter') {
@@ -2039,15 +2028,18 @@ export default class Criteria {
 	public getDetails(deFormatDates=false): IDetails {
 		let i;
 		let settings = this.s.dt.settings()[0];
+		// Work on a copy - the values used for searching must remain as entered
+		let value: any[] = this.s.value.slice();
 
 		// This check is in place for if a custom decimal character is in place
 		if (
 			this.s.type !== null &&
 			["num", "num-fmt", "html-num", "html-num-fmt"].includes(this.s.type) &&
+			this.s.dt.page.info().serverSide &&
 			(settings.oLanguage.sDecimal !== '' || settings.oLanguage.sThousands !== '')
 		) {
-			for (i = 0; i < this.s.value.length; i++) {
-				this.s.value[i] = this.numToDecimal(this.s.value[i]);
+			for (i = 0; i < value.length; i++) {
+				value[i] = this.numToDecimal(value[i]);
 			}
 		}
 		else if (this.s.type !== null && deFormatDates) {
@@ -2058,39 +2050,39 @@ export default class Criteria {
 				(this.s.type.includes('date') ||
 				this.s.type.includes('time')) && ! moment && !luxon
 			) {
-				for (i = 0; i < this.s.value.length; i++) {
-					if (this.s.value[i].match(/^\d{4}-([0]\d|1[0-2])-([0-2]\d|3[01])$/g) === null) {
-						this.s.value[i] = '';
+				for (i = 0; i < value.length; i++) {
+					if (value[i].match(/^\d{4}-([0]\d|1[0-2])-([0-2]\d|3[01])$/g) === null) {
+						value[i] = '';
 					}
 				}
 			}
 			else if(this.s.type.includes('moment') || (this.s.type.includes('datetime') && moment)) {
-				for (i = 0; i < this.s.value.length; i++) {
+				for (i = 0; i < value.length; i++) {
 					if (
-						this.s.value[i] &&
-						this.s.value[i].length > 0 &&
-						momentLib(this.s.value[i], this.s.dateFormat, true).isValid()
+						value[i] &&
+						value[i].length > 0 &&
+						momentLib(value[i], this.s.dateFormat, true).isValid()
 					) {
-						this.s.value[i] = momentLib(this.s.value[i], this.s.dateFormat).format('YYYY-MM-DD HH:mm:ss');
+						value[i] = momentLib(value[i], this.s.dateFormat).format('YYYY-MM-DD HH:mm:ss');
 					}
 				}
 			}
 			else if(this.s.type.includes('luxon') || (this.s.type.includes('datetime') && luxon)) {
-				for (i = 0; i < this.s.value.length; i++) {
+				for (i = 0; i < value.length; i++) {
 					if (
-						this.s.value[i] &&
-						this.s.value[i].length > 0 &&
-						luxonLib.DateTime.fromFormat(this.s.value[i], this.s.dateFormat).invalid === null
+						value[i] &&
+						value[i].length > 0 &&
+						luxonLib.DateTime.fromFormat(value[i], this.s.dateFormat).invalid === null
 					) {
-						this.s.value[i] = luxonLib.DateTime.fromFormat(this.s.value[i], this.s.dateFormat).toFormat('yyyy-MM-dd HH:mm:ss');
+						value[i] = luxonLib.DateTime.fromFormat(value[i], this.s.dateFormat).toFormat('yyyy-MM-dd HH:mm:ss');
 					}
 				}
 			}
 		}
 
 		if(this.s.type && this.s.type.includes('num') && this.s.dt.page.info().serverSide) {
-			for (i = 0; i < this.s.value.length; i++) {
-				this.s.value[i] = this.s.value[i].replace(/[^0-9.\-]/g, '');
+			for (i = 0; i < value.length; i++) {
+				value[i] = value[i].replace(/[^0-9.\-]/g, '');
 			}
 		}
 
@@ -2099,7 +2091,7 @@ export default class Criteria {
 			data: this.s.data,
 			origData: this.s.origData,
 			type: this.s.type,
-			value: this.s.value.map(a => a !== null && a !== undefined ? a.toString() : a)
+			value: value.map(a => a !== null && a !== undefined ? a.toString() : a)
 		};
 	}
 
@@ -2118,15 +2110,8 @@ export default class Criteria {
 	 * @param val the value to convert
 	 * @returns the converted value
 	 */
-	public parseNumber(val) {
-		var decimal = this.s.dt.i18n('decimal');
-
-		// Remove any periods and then replace the decimal with a period
-		if (decimal && decimal !== '.') {
-			val = val.replace(/\./g, '').replace(decimal, '.');
-		}
-
-		return +val.replace(/(?!^-)[^0-9.]/g, '');
+	public parseNumber(val: string | number) {
+		return +this.numToDecimal(val).replace(/(?!^-)[^0-9.]/g, '');
 	}
 
 	/**
